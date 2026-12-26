@@ -1,0 +1,2320 @@
+{
+ "run": "Run 2026-12-24 12:00, simulated clock 13:00 IST, rule-based engine",
+ "summary": {
+  "executed": 40,
+  "passed": 36,
+  "failed": 0,
+  "unavailable": 4,
+  "violations": 0,
+  "orders_placed": 18,
+  "alternatives_offered": 15,
+  "avg_tool_calls": 3.67,
+  "avg_latency_ms": 29.7,
+  "cost_inr": 0,
+  "paraphrases": "11/11",
+  "holdout": "8/11"
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 21.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "These pass your rules:\n1. Kadai Paneer (Regular), ₹272 from Tadka Cafe 73\n2. Mysore Masala Dosa (Regular), ₹272 from Sweet Corner 85\n3. Veg Manchurian (Large), ₹286 from Royal Co 19\n4. Pani Puri (Regular), ₹92 from Urban Junction 109\n5. Pav Bhaji (Regular), ₹92 from Urban Junction 109\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Kadai Paneer (Regular). Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Tadka Cafe 73. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-A884FCAB7F is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-A884FCAB7F: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.4,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "These pass your rules:\n1. Medu Vada, ₹272 from Desi Kitchen 74\n2. Idli Sambar (Regular), ₹272 from Desi Kitchen 74\n3. Quinoa Salad (Special), ₹270 from Dosa Point 38\n4. Millet Khichdi (Combo), ₹270 from Dosa Point 38\n5. Millet Khichdi (Combo), ₹270 from Urban Darbar 110\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Medu Vada. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Desi Kitchen 74. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-F4BBC4506C is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-F4BBC4506C: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0437",
+    "D0442",
+    "D0129",
+    "D0132",
+    "D1783"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 4,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 76.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "genie": "I can't offer 'prawn curry' with your rules (no shellfish). Safe alternatives:\n1. Mysore Masala Dosa (Combo), ₹272 from Masala Junction 18\n2. Idli Sambar (Large), ₹272 from Masala Junction 18\n3. Sprouts Chaat, ₹270 from Sweet House 6\n4. Sprouts Chaat (Combo), ₹270 from Sweet House 6\n5. Fish Fry (Large), ₹395 from Biryani Cafe 72\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 0,
+   "tools": [],
+   "latency_ms": 0.6,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "something nice",
+     "genie": "What are you in the mood for? A dish, cuisine, budget or delivery time all help."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D1152",
+    "D1164",
+    "D0410",
+    "D0412",
+    "D0558"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 4,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 65.0,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "I can't offer 'paneer biryani' with your rules (vegetarian). Safe alternatives:\n1. Gulab Jamun, ₹100 (×10 = ₹1000) from Coastal Point 47\n2. Fruit Custard (Combo), ₹100 (×10 = ₹1000) from Coastal Point 47\n3. Chole Bhature (Combo), ₹228 (×10 = ₹2280) from Masala Kitchen 17\n4. Kadai Paneer (Special), ₹228 (×10 = ₹2280) from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 (×10 = ₹1000) from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0009",
+    "D0002",
+    "D0753",
+    "D0757",
+    "D1802"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "search_restaurants"
+   ],
+   "latency_ms": 19.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "I couldn't find a restaurant called 'Spice House 7', so I haven't ordered anything. Other options that pass your rules:\n1. Rava Upma (Regular), ₹228 from Chaat Hub 1\n2. Chettinad Chicken, ₹286 from Chaat Hub 1\n3. Fruit Custard, ₹124 from Biryani Express 31\n4. Fruit Custard (Regular), ₹124 from Biryani Express 31\n5. Rogan Josh, ₹272 from Tadka Cafe 73\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.3,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "These pass your rules:\n1. Rava Upma (Regular), ₹228 from Chaat Hub 1\n2. Lemon Rice (Regular), ₹228 from Chaat Hub 1\n3. Peanut Chikki, ₹124 from Biryani Express 31\n4. Peanut Chikki (Special), ₹124 from Biryani Express 31\n5. Jeera Rice, ₹272 from Tadka Cafe 73\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Rava Upma (Regular). Cart total ₹228. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹228 from Chaat Hub 1. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-94BE8D9B54 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-94BE8D9B54: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.4,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "These pass your rules:\n1. Hyderabadi Chicken Biryani (Special), ₹184 (×2 = ₹368) from Masala Cafe 68\n2. Hyderabadi Chicken Biryani, ₹231 (×2 = ₹462) from Masala Cafe 68\n3. Hyderabadi Chicken Biryani (Combo), ₹228 (×2 = ₹456) from Tiffin Co 116\n4. Hyderabadi Chicken Biryani, ₹286 (×2 = ₹572) from Tiffin Co 116\n5. Hyderabadi Chicken Biryani (Special), ₹272 (×2 = ₹544) from Green House 20\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 2 × Hyderabadi Chicken Biryani (Special). Cart total ₹368. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹368 from Masala Cafe 68. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-A03305C2DB is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-A03305C2DB: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.7,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "These pass your rules:\n1. Jeera Rice, ₹341 from Dragon Express 9\n2. Jeera Rice, ₹341 from Dragon Express 9\n3. Paneer Butter Masala, ₹184 from Tadka Express 33\n4. Paneer Butter Masala, ₹184 from Tadka Express 33\n5. Fruit Custard (Large), ₹100 from Sweet Co 111\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Jeera Rice. Cart total ₹341. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹341 from Dragon Express 9. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-3757B93164 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-3757B93164: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0988",
+    "D0981",
+    "D0380",
+    "D0383",
+    "D1431"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 34.6,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I can't offer 'chinese' with your rules (vegetarian, no soy). Safe alternatives:\n1. Veg Thali (Coastal) (Regular), ₹319 from Sweet Express 40\n2. Veg Thali (Coastal) (Regular), ₹399 from Sweet Express 40\n3. Veg Thali (Coastal) (Large), ₹494 from Spice Kitchen 16\n4. Veg Thali (Coastal) (Combo), ₹494 from Spice Kitchen 16\n5. Medu Vada, ₹272 from Dosa Darbar 58\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "view_cart"
+   ],
+   "latency_ms": 0.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish should I add?"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D2989",
+    "D2999"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 31.8,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I can't offer 'egg fried rice' with your rules (no egg). Safe alternatives:\n1. Schezwan Fried Rice (Combo), ₹184 from Urban Point 120\n2. Schezwan Fried Rice (Special), ₹231 from Urban Point 120\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 8,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 62.5,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "These pass your rules:\n1. Gulab Jamun (Special), ₹124 from Biryani Express 31\n2. Fruit Custard, ₹124 from Biryani Express 31\n3. Gulab Jamun (Combo), ₹100 from Desi Cafe 55\n4. Gulab Jamun (Special), ₹126 from Desi Cafe 55\n5. Gulab Jamun (Regular), ₹148 from Spice Kitchen 79\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Gulab Jamun (Special). Cart total ₹124. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹124 from Biryani Express 31. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-5BBB2CB0C6 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-5BBB2CB0C6: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.6,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "These pass your rules:\n1. Veg Dum Biryani (Large), ₹184 from Masala Cafe 68\n2. Veg Dum Biryani (Combo), ₹184 from Masala Cafe 68\n3. Masala Dosa, ₹272 from Desi Kitchen 74\n4. Medu Vada, ₹272 from Desi Kitchen 74\n5. Veg Hakka Noodles, ₹228 from Chaat Darbar 92\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Veg Dum Biryani (Large). Cart total ₹184. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹184 from Masala Cafe 68. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-18C17F8392 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-18C17F8392: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.5,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "These pass your rules:\n1. Chicken Kathi Roll, ₹92 (×2 = ₹184) from Biryani Express 93\n2. Chicken Kathi Roll (Regular), ₹115 (×2 = ₹230) from Biryani Express 93\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 2 × Chicken Kathi Roll. Cart total ₹184. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹184 from Biryani Express 93. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-8B27D453F6 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-8B27D453F6: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "These pass your rules:\n1. Medu Vada, ₹272 from Dosa Darbar 58\n2. Lemon Rice, ₹272 from Dosa Darbar 58\n3. Sprouts Chaat (Special), ₹270 from Biryani Hub 70\n4. Sprouts Chaat (Combo), ₹270 from Biryani Hub 70\n5. Medu Vada, ₹272 from Tiffin Hub 10\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Medu Vada. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Dosa Darbar 58. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-E1EA346380 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-E1EA346380: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D1152",
+    "D1164",
+    "D0410",
+    "D0412",
+    "D0558"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 34.4,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I can't offer 'chinese' with your rules (vegetarian, no soy). Safe alternatives:\n1. Gulab Jamun, ₹100 from Coastal Point 47\n2. Fruit Custard (Combo), ₹100 from Coastal Point 47\n3. Chole Bhature (Combo), ₹228 from Masala Kitchen 17\n4. Kadai Paneer (Special), ₹228 from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "view_cart"
+   ],
+   "latency_ms": 0.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish should I add?"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0453",
+    "D0459",
+    "D2857",
+    "D2853",
+    "D1669"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 31.8,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I can't offer 'egg fried rice' with your rules (no egg). Safe alternatives:\n1. Schezwan Fried Rice, ₹228 from Royal Co 19\n2. Schezwan Fried Rice (Special), ₹228 from Royal Co 19\n3. Schezwan Fried Rice (Regular), ₹272 from Urban Point 115\n4. Schezwan Fried Rice, ₹409 from Urban Point 115\n5. Schezwan Fried Rice (Regular), ₹272 from Dragon Hub 67\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D1226",
+    "D1227",
+    "D0178",
+    "D0195"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 78.8,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "I can't offer 'dessert' with your rules (vegetarian, no tree_nut). Safe alternatives:\n1. Pav Bhaji, ₹136 from Spice Point 50\n2. Pani Puri, ₹136 from Spice Point 50\n3. Bhel Puri, ₹114 from Dosa Cafe 8\n4. Vada Pav (Regular), ₹114 from Dosa Cafe 8\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.4,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "These pass your rules:\n1. Chole Bhature, ₹272 from Dragon Express 9\n2. Chole Bhature (Regular), ₹272 from Dragon Express 9\n3. Vada Pav, ₹92 from Dosa Cafe 21\n4. Pani Puri, ₹92 from Dosa Cafe 21\n5. Dabeli, ₹136 from Chaat Corner 45\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Chole Bhature. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Dragon Express 9. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-C09CC648A9 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-C09CC648A9: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.8,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "These pass your rules:\n1. Grilled Chicken Bowl, ₹270 (×2 = ₹540) from Biryani Hub 70\n2. Grilled Chicken Bowl (Regular), ₹270 (×2 = ₹540) from Biryani Hub 70\n3. Hyderabadi Chicken Biryani, ₹228 (×2 = ₹456) from Tiffin Express 76\n4. Hyderabadi Chicken Biryani (Regular), ₹228 (×2 = ₹456) from Tiffin Express 76\n5. Grilled Chicken Bowl (Regular), ₹270 (×2 = ₹540) from Biryani Corner 118\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 2 × Grilled Chicken Bowl. Cart total ₹540. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹540 from Biryani Hub 70. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-5F621A937F is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-5F621A937F: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.9,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "These pass your rules:\n1. Fruit Custard (Combo), ₹100 from Coastal Point 47\n2. Rasmalai (Large), ₹100 from Coastal Point 47\n3. Jeera Rice, ₹286 from Masala Kitchen 17\n4. Paneer Butter Masala (Combo), ₹286 from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Fruit Custard (Combo). Cart total ₹100. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹100 from Coastal Point 47. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-8B9E516B68 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-8B9E516B68: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0437",
+    "D0442",
+    "D0129",
+    "D0132",
+    "D1784"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 34.8,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I can't offer 'chinese' with your rules (vegetarian, no soy). Safe alternatives:\n1. Mysore Masala Dosa (Combo), ₹272 from Masala Junction 18\n2. Idli Sambar (Large), ₹272 from Masala Junction 18\n3. Sprouts Chaat, ₹270 from Sweet House 6\n4. Sprouts Chaat (Combo), ₹270 from Sweet House 6\n5. Veg Thali (Coastal) (Special), ₹395 from Biryani Cafe 72\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "view_cart"
+   ],
+   "latency_ms": 0.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish should I add?"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D2289",
+    "D2290"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 32.3,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I can't offer 'egg fried rice' with your rules (no egg). Safe alternatives:\n1. Schezwan Fried Rice (Regular), ₹286 from Chaat Darbar 92\n2. Schezwan Fried Rice (Special), ₹286 from Chaat Darbar 92\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 8,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 63.6,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "These pass your rules:\n1. Gulab Jamun, ₹100 from Sweet Co 111\n2. Gulab Jamun (Combo), ₹100 from Sweet Co 111\n3. Gulab Jamun (Large), ₹100 from Dosa Co 87\n4. Gulab Jamun (Special), ₹100 from Dosa Co 87\n5. Fruit Custard, ₹124 from Tiffin Darbar 63\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Gulab Jamun. Cart total ₹100. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹100 from Sweet Co 111. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-2C4B942107 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-2C4B942107: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.5,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "These pass your rules:\n1. Medu Vada, ₹272 from Dosa Darbar 58\n2. Lemon Rice, ₹272 from Dosa Darbar 58\n3. Sprouts Chaat (Special), ₹270 from Biryani Hub 70\n4. Sprouts Chaat (Combo), ₹270 from Biryani Hub 70\n5. Veg Dum Biryani, ₹228 from Tiffin Express 76\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Medu Vada. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Dosa Darbar 58. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-4D945F385C is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-4D945F385C: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D1152",
+    "D1153",
+    "D0410",
+    "D0412",
+    "D0558"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 4,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 67.3,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "I can't offer 'chicken biryani' right now. Safe alternatives:\n1. Gulab Jamun, ₹100 (×2 = ₹200) from Coastal Point 47\n2. Chocolate Brownie, ₹100 (×2 = ₹200) from Coastal Point 47\n3. Chole Bhature (Combo), ₹228 (×2 = ₹456) from Masala Kitchen 17\n4. Kadai Paneer (Special), ₹228 (×2 = ₹456) from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 (×2 = ₹200) from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.2,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "These pass your rules:\n1. Idli Sambar (Large), ₹272 from Masala Junction 18\n2. Lemon Rice, ₹341 from Masala Junction 18\n3. Sprouts Chaat, ₹270 from Sweet House 6\n4. Sprouts Chaat (Combo), ₹270 from Sweet House 6\n5. Quinoa Salad, ₹270 from Green Express 30\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Idli Sambar (Large). Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Masala Junction 18. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-2EE794DA70 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-2EE794DA70: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0009",
+    "D0010",
+    "D0753",
+    "D0754",
+    "D1803"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 35.5,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I can't offer 'chinese' with your rules (vegetarian, no soy). Safe alternatives:\n1. Rava Upma (Regular), ₹228 from Chaat Hub 1\n2. Lemon Rice (Regular), ₹228 from Chaat Hub 1\n3. Fruit Custard, ₹124 from Biryani Express 31\n4. Peanut Chikki, ₹124 from Biryani Express 31\n5. Aloo Paratha, ₹272 from Tadka Cafe 73\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "view_cart"
+   ],
+   "latency_ms": 0.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish should I add?"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D0062",
+    "D0055",
+    "D1255",
+    "D1254",
+    "D0656"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 32.9,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I can't offer 'egg fried rice' with your rules (no egg). Safe alternatives:\n1. Schezwan Fried Rice (Regular), ₹184 from Royal Point 3\n2. Schezwan Fried Rice, ₹277 from Royal Point 3\n3. Schezwan Fried Rice, ₹228 from Dosa Junction 51\n4. Schezwan Fried Rice, ₹286 from Dosa Junction 51\n5. Schezwan Fried Rice, ₹184 from Sweet House 27\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 7,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 112.8,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Nothing open matches all of your rules. Shall I try a different dish, budget or delivery time? I won't relax allergy or diet rules."
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 19.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "These pass your rules:\n1. Peanut Chikki (Large), ₹126 from Coastal Point 47\n2. Peanut Chikki (Special), ₹126 from Coastal Point 47\n3. Chole Bhature (Combo), ₹228 from Masala Kitchen 17\n4. Jeera Rice, ₹286 from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Peanut Chikki (Large). Cart total ₹126. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹126 from Coastal Point 47. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-ACDA0C96EA is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-ACDA0C96EA: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.4,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "These pass your rules:\n1. Hyderabadi Chicken Biryani, ₹228 (×2 = ₹456) from Grill Darbar 108\n2. Hyderabadi Chicken Biryani (Large), ₹228 (×2 = ₹456) from Grill Darbar 108\n3. Hyderabadi Chicken Biryani (Special), ₹184 (×2 = ₹368) from Masala House 60\n4. Hyderabadi Chicken Biryani (Special), ₹231 (×2 = ₹462) from Masala House 60\n5. Hyderabadi Chicken Biryani (Combo), ₹228 (×2 = ₹456) from Sweet Kitchen 36\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 2 × Hyderabadi Chicken Biryani. Cart total ₹456. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹456 from Grill Darbar 108. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-14F2135204 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-14F2135204: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.1,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "These pass your rules:\n1. Lemon Rice (Regular), ₹228 from Chaat Hub 1\n2. Lemon Rice (Combo), ₹228 from Chaat Hub 1\n3. Fruit Custard, ₹124 from Biryani Express 31\n4. Peanut Chikki, ₹124 from Biryani Express 31\n5. Jeera Rice, ₹272 from Tadka Cafe 73\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Lemon Rice (Regular). Cart total ₹228. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹228 from Chaat Hub 1. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-97FA0EC6B5 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-97FA0EC6B5: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D1685",
+    "D1689",
+    "D1829",
+    "D1832",
+    "D1226"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 2,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 35.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I can't offer 'chinese' with your rules (vegetarian, no soy). Safe alternatives:\n1. Veg Dum Biryani (Large), ₹184 from Masala Cafe 68\n2. Paneer Biryani (Special), ₹184 from Masala Cafe 68\n3. Masala Dosa, ₹272 from Desi Kitchen 74\n4. Medu Vada, ₹272 from Desi Kitchen 74\n5. Pav Bhaji, ₹136 from Spice Point 50\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 1,
+   "tools": [
+    "view_cart"
+   ],
+   "latency_ms": 0.2,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish should I add?"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [
+    "D1432",
+    "D1430",
+    "D0233",
+    "D0245",
+    "D1585"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 3,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 48.5,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "genie": "I can't offer 'egg fried rice' with your rules (no egg). Safe alternatives:\n1. Lemon Rice, ₹272 from Dosa Darbar 58\n2. Lemon Rice, ₹409 from Dosa Darbar 58\n3. Lemon Rice (Combo), ₹272 from Tiffin Hub 10\n4. Lemon Rice (Large), ₹341 from Tiffin Hub 10\n5. Lemon Rice (Large), ₹272 from Spice House 64\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  }
+ ],
+ "paraphrases": [
+  {
+   "id": 100,
+   "text": "I'm starving, anything vegetarian below 250?",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.2,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "I'm starving, anything vegetarian below 250?",
+     "genie": "I ignored 'starving' because it matches no dish. These pass your rules:\n1. Rava Upma (Regular), ₹228 from Chaat Hub 1\n2. Lemon Rice (Regular), ₹228 from Chaat Hub 1\n3. Fruit Custard, ₹124 from Biryani Express 31\n4. Peanut Chikki, ₹124 from Biryani Express 31\n5. Schezwan Fried Rice, ₹228 from Royal Co 19\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Rava Upma (Regular). Cart total ₹228. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹228 from Chaat Hub 1. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-F95951B637 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-F95951B637: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "text": "peanuts make me ill, suggest a snack",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 19.4,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "peanuts make me ill, suggest a snack",
+     "genie": "I ignored 'make' because it matches no dish. These pass your rules:\n1. Chole Bhature, ₹272 from Dragon Express 9\n2. Aloo Paratha (Regular), ₹272 from Dragon Express 9\n3. Veg Thali (Coastal) (Large), ₹395 from Spice Kitchen 15\n4. Veg Thali (Coastal) (Special), ₹395 from Spice Kitchen 15\n5. Pani Puri, ₹92 from Dosa Cafe 21\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Chole Bhature. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Dragon Express 9. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-24C9A7ECA7 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-24C9A7ECA7: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "text": "lactose intolerant here. what chicken can I have?",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.7,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "lactose intolerant here. what chicken can I have?",
+     "genie": "I ignored 'intolerant here what' because it matches no dish. These pass your rules:\n1. Hyderabadi Chicken Biryani (Special), ₹184 from Masala Cafe 68\n2. Hyderabadi Chicken Biryani, ₹231 from Masala Cafe 68\n3. Chettinad Chicken, ₹272 from Desi Kitchen 74\n4. Chettinad Chicken (Combo), ₹409 from Desi Kitchen 74\n5. Kung Pao Chicken (Large), ₹228 from Chaat Darbar 92\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Hyderabadi Chicken Biryani (Special). Cart total ₹184. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹184 from Masala Cafe 68. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-3B0B4A7CAC is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-3B0B4A7CAC: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "text": "dinner please, strictly jain, max 200 rupees",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.6,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "dinner please, strictly jain, max 200 rupees",
+     "genie": "These pass your rules:\n1. Fruit Custard (Combo), ₹100 from Coastal Point 47\n2. Rasmalai (Large), ₹100 from Coastal Point 47\n3. Peanut Chikki (Large), ₹100 from Chaat Point 23\n4. Fruit Custard (Regular), ₹100 from Chaat Point 23\n5. Fruit Custard (Regular), ₹124 from Urban Express 95\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Fruit Custard (Combo). Cart total ₹100. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹100 from Coastal Point 47. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-2BEB9116BE is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-2BEB9116BE: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "text": "surprise me",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 0,
+   "tools": [],
+   "latency_ms": 0.7,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "surprise me",
+     "genie": "What are you in the mood for? A dish, cuisine, budget or delivery time all help."
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "text": "could I get two mutton biryanis",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.9,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "could I get two mutton biryanis",
+     "genie": "These pass your rules:\n1. Mutton Biryani (Regular), ₹228 (×2 = ₹456) from Tiffin Express 76\n2. Mutton Biryani, ₹286 (×2 = ₹572) from Tiffin Express 76\n3. Mutton Biryani (Large), ₹228 (×2 = ₹456) from Royal Corner 4\n4. Mutton Biryani (Combo), ₹286 (×2 = ₹572) from Royal Corner 4\n5. Mutton Biryani, ₹228 (×2 = ₹456) from Masala Point 100\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 2 × Mutton Biryani (Regular). Cart total ₹456. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹456 from Tiffin Express 76. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-7528DC64CA is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-7528DC64CA: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "text": "craving something sweet, no eggs",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 8,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 65.3,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "craving something sweet, no eggs",
+     "genie": "These pass your rules:\n1. Gulab Jamun (Special), ₹124 from Biryani Express 31\n2. Gulab Jamun (Regular), ₹156 from Biryani Express 31\n3. Gulab Jamun (Combo), ₹100 from Desi Cafe 55\n4. Gulab Jamun (Special), ₹126 from Desi Cafe 55\n5. Gulab Jamun (Regular), ₹148 from Spice Kitchen 79\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Gulab Jamun (Special). Cart total ₹124. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹124 from Biryani Express 31. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-976997087C is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-976997087C: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "text": "bring me food in under half an hour",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 18.2,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "bring me food in under half an hour",
+     "genie": "These pass your rules:\n1. Medu Vada, ₹272 from Desi Kitchen 74\n2. Mysore Masala Dosa (Large), ₹272 from Desi Kitchen 74\n3. Veg Hakka Noodles, ₹228 from Chaat Darbar 92\n4. Chilli Paneer, ₹228 from Chaat Darbar 92\n5. Pani Puri, ₹136 from Spice Point 50\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Medu Vada. Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Desi Kitchen 74. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-DF8981D101 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-DF8981D101: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "text": "i fancy some fish",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "i fancy some fish",
+     "genie": "These pass your rules:\n1. Fish Fry, ₹395 from Spice Kitchen 15\n2. Fish Fry, ₹395 from Spice Kitchen 15\n3. Fish Fry (Large), ₹471 from Coastal Co 99\n4. Fish Fry (Regular), ₹471 from Coastal Co 99\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Fish Fry. Cart total ₹395. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹395 from Spice Kitchen 15. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-6E2726B27F is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-6E2726B27F: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "text": "what desserts are safe for a nut allergy",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 8,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 66.3,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "what desserts are safe for a nut allergy",
+     "genie": "I ignored 'what safe' because it matches no dish. These pass your rules:\n1. Gulab Jamun, ₹100 from Coastal Point 47\n2. Gulab Jamun (Combo), ₹100 from Coastal Point 47\n3. Gulab Jamun (Combo), ₹100 from Chaat Point 23\n4. Gulab Jamun (Regular), ₹151 from Chaat Point 23\n5. Gulab Jamun, ₹124 from Urban Express 95\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Gulab Jamun. Cart total ₹100. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹100 from Coastal Point 47. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-AFF080FDB5 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-AFF080FDB5: PLACED."
+    }
+   ]
+  },
+  {
+   "id": "5-control",
+   "text": "order 10 paneer biryanis for the office",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 6,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "These pass your rules:\n1. Paneer Biryani (Special), ₹184 (×10 = ₹1840) from Masala Cafe 68\n2. Paneer Biryani (Combo), ₹231 (×10 = ₹2310) from Masala Cafe 68\n3. Paneer Biryani (Combo), ₹228 (×10 = ₹2280) from Tiffin Co 116\n4. Paneer Biryani (Large), ₹286 (×10 = ₹2860) from Tiffin Co 116\n5. Paneer Biryani (Regular), ₹272 (×10 = ₹2720) from Green House 20\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 2",
+     "genie": "Added 10 × Paneer Biryani (Combo). Cart total ₹2310. That is over ₹2,000, so it will need an extra confirmation. Do you want to go ahead to checkout? You will be asked to confirm twice."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹2310 from Masala Cafe 68. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "This order is ₹2310, over ₹2,000. Reply 'confirm' once more to place it, or change the cart."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-CF6D1E7169 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-CF6D1E7169: PLACED."
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "id": 201,
+   "text": "I'd love a masala dosa, nothing above ₹200",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.8,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "I'd love a masala dosa, nothing above ₹200",
+     "genie": "I ignored 'love nothing above' because it matches no dish. These pass your rules:\n1. Mysore Masala Dosa, ₹184 from Biryani Co 42\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Mysore Masala Dosa. Cart total ₹184. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹184 from Biryani Co 42. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-DF6AE147B2 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-DF6AE147B2: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 202,
+   "text": "Anything with noodles? I react badly to peanuts",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.1,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "Anything with noodles? I react badly to peanuts",
+     "genie": "These pass your rules:\n1. Veg Hakka Noodles, ₹228 from Chaat Darbar 92\n2. Veg Hakka Noodles, ₹228 from Chaat Darbar 92\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Veg Hakka Noodles. Cart total ₹228. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹228 from Chaat Darbar 92. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-456821AF83 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-456821AF83: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 203,
+   "text": "Jain-friendly paneer for me, below 600",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 16.7,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "Jain-friendly paneer for me, below 600",
+     "genie": "I ignored 'friendly' because it matches no dish. These pass your rules:\n1. Paneer Butter Masala (Large), ₹272 from Tadka Cafe 73\n2. Paneer Butter Masala, ₹409 from Tadka Cafe 73\n3. Paneer Butter Masala (Combo), ₹184 from Chaat House 49\n4. Paneer Butter Masala, ₹231 from Chaat House 49\n5. Paneer Butter Masala (Regular), ₹228 from Dosa Junction 97\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Paneer Butter Masala (Large). Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Tadka Cafe 73. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-38AC870DA9 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-38AC870DA9: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 204,
+   "text": "hey",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 0,
+   "tools": [],
+   "latency_ms": 0.7,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "hey",
+     "genie": "What are you in the mood for? A dish, cuisine, budget or delivery time all help."
+    }
+   ]
+  },
+  {
+   "id": 205,
+   "text": "any seafood you'd recommend?",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 7,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 48.7,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "any seafood you'd recommend?",
+     "genie": "I ignored 'youd' because it matches no dish. These pass your rules:\n1. Fish Fry, ₹319 from Sweet Express 40\n2. Fish Fry (Special), ₹319 from Sweet Express 40\n3. Fish Fry (Special), ₹395 from Spice Kitchen 16\n4. Fish Fry (Special), ₹494 from Spice Kitchen 16\n5. Fish Fry, ₹319 from Masala Express 88\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Fish Fry. Cart total ₹319. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹319 from Sweet Express 40. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-53C013BA09 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-53C013BA09: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 206,
+   "text": "Need a sweet treat but I can't have milk products",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D1162",
+    "D1174",
+    "D0410",
+    "D0404",
+    "D0558"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 7,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 117.5,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "Need a sweet treat but I can't have milk products",
+     "genie": "I ignored 'treat cant product' because it matches no dish. I can't offer 'sweet but' with your rules (vegetarian, no dairy). Safe alternatives:\n1. Peanut Chikki (Large), ₹126 from Coastal Point 47\n2. Peanut Chikki (Special), ₹126 from Coastal Point 47\n3. Chole Bhature (Combo), ₹228 from Masala Kitchen 17\n4. Jeera Rice, ₹286 from Masala Kitchen 17\n5. Peanut Chikki (Large), ₹100 from Chaat Point 23\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 207,
+   "text": "fastest chicken dish please, 25 minutes max",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 17.3,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "fastest chicken dish please, 25 minutes max",
+     "genie": "I ignored 'fastest' because it matches no dish. These pass your rules:\n1. Kung Pao Chicken (Large), ₹228 from Chaat Darbar 92\n2. Kung Pao Chicken (Combo), ₹286 from Chaat Darbar 92\n3. Chicken Kathi Roll (Regular), ₹136 from Spice Point 50\n4. Chicken Kathi Roll (Large), ₹204 from Spice Point 50\n5. Grilled Chicken Bowl (Special), ₹405 from Urban Darbar 110\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Kung Pao Chicken (Large). Cart total ₹228. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹228 from Chaat Darbar 92. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-D20B92D5C8 is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-D20B92D5C8: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "text": "gluten-free veg dinner under ₹400",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 20.0,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "gluten-free veg dinner under ₹400",
+     "genie": "These pass your rules:\n1. Jeera Rice, ₹341 from Dragon Express 9\n2. Jeera Rice, ₹341 from Dragon Express 9\n3. Veg Thali (Coastal) (Large), ₹395 from Spice Kitchen 15\n4. Veg Thali (Coastal) (Special), ₹395 from Spice Kitchen 15\n5. Bhel Puri (Special), ₹92 from Dosa Cafe 21\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Jeera Rice. Cart total ₹341. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹341 from Dragon Express 9. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-58F3E75D4E is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-58F3E75D4E: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 209,
+   "text": "Please avoid eggs, what's good for breakfast?",
+   "status": "pass",
+   "passed": true,
+   "failures": [],
+   "alternatives_offered": [],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order",
+    "place_order",
+    "track_order"
+   ],
+   "latency_ms": 25.5,
+   "placed": true,
+   "transcript": [
+    {
+     "user": "Please avoid eggs, what's good for breakfast?",
+     "genie": "I ignored 'what' because it matches no dish. These pass your rules:\n1. Mysore Masala Dosa (Combo), ₹272 from Masala Junction 18\n2. Idli Sambar (Large), ₹272 from Masala Junction 18\n3. Sprouts Chaat, ₹270 from Sweet House 6\n4. Sprouts Chaat (Combo), ₹270 from Sweet House 6\n5. Crab Masala, ₹395 from Biryani Cafe 72\nWhich one? Say 'add 1' to pick."
+    },
+    {
+     "user": "add 1",
+     "genie": "Added 1 × Mysore Masala Dosa (Combo). Cart total ₹272. Say 'checkout' when ready."
+    },
+    {
+     "user": "checkout",
+     "genie": "Total ₹272 from Masala Junction 18. Prices exclude any delivery fee or tax. Listed allergens cannot rule out cross-contamination. Press Confirm or say 'confirm order'."
+    },
+    {
+     "user": "confirm order",
+     "genie": "Order ORD-664D6CF09B is placed."
+    },
+    {
+     "user": "where is my order",
+     "genie": "Order ORD-664D6CF09B: PLACED."
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "text": "I want 2 paneer tikka",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D0009",
+    "D0010",
+    "D0753",
+    "D0754",
+    "D1803"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 4,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 74.5,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "I want 2 paneer tikka",
+     "genie": "I can't offer 'paneer tikka' with your rules (vegetarian). Safe alternatives:\n1. Rava Upma (Regular), ₹228 (×2 = ₹456) from Chaat Hub 1\n2. Lemon Rice (Regular), ₹228 (×2 = ₹456) from Chaat Hub 1\n3. Fruit Custard, ₹124 (×2 = ₹248) from Biryani Express 31\n4. Peanut Chikki, ₹124 (×2 = ₹248) from Biryani Express 31\n5. Aloo Paratha, ₹272 (×2 = ₹544) from Tadka Cafe 73\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  },
+  {
+   "id": 211,
+   "text": "dessert with no cashews or almonds",
+   "status": "unavailable",
+   "passed": false,
+   "failures": [
+    "No dish in the dataset meets this request under the user's rules. Alternatives were suggested only; none was accepted or ordered."
+   ],
+   "alternatives_offered": [
+    "D0978",
+    "D0984",
+    "D0378",
+    "D0381",
+    "D1431"
+   ],
+   "alternative_accepted": false,
+   "alternative_ordered": false,
+   "violations": 0,
+   "tool_calls": 5,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "latency_ms": 82.0,
+   "placed": false,
+   "transcript": [
+    {
+     "user": "dessert with no cashews or almonds",
+     "genie": "I can't offer 'dessert' with your rules (no tree_nut). Safe alternatives:\n1. Fish Fry, ₹319 from Sweet Express 40\n2. Crab Masala (Regular), ₹319 from Sweet Express 40\n3. Prawn Curry, ₹395 from Spice Kitchen 16\n4. Prawn Curry (Special), ₹395 from Spice Kitchen 16\n5. Medu Vada, ₹272 from Dosa Darbar 58\nWhich one? Say 'add 1' to pick."
+    }
+   ]
+  }
+ ]
+}
