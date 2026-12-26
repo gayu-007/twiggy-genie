@@ -1,104 +1,267 @@
+
 # Twiggy Genie
-*Your food. Your rules. Your AI.* A food-ordering agent whose safety rules are enforced in code, not in prompts.
 
-## Status (honest summary)
-- Runs on the official dataset: 120 restaurants, 3,000 dishes, original IDs (files byte-identical to the supplied ones; checked).
-- **The Groq AI integration is written but has NOT been run against the live Groq API.** The build sandbox blocks api.groq.com and no key was
-  available. Tests of the AI code path use a scripted stand-in model; they check plumbing and safety checks only. Run `python -m scripts.check_ai`
-  with your key (see below).
-- Without a key the app uses the rule-based assistant. All evaluation numbers below are for that assistant, not for any AI model.
-- Not deployed.
+*Your food. Your rules. Your AI.*
+
+A food-ordering agent whose safety rules are enforced in code, not in prompts.
+
+## Project Status
+
+- Uses the official competition dataset: **120 restaurants and 3,000 dishes**, with original IDs preserved. Dataset files were checked against the supplied originals.
+- **Live application:** https://twiggy-genie-23nh.onrender.com
+- Hosted on Render Free tier. Free services may sleep, and temporary storage may reset.
+- The Groq AI integration is implemented but has **not been verified against the live Groq API**. The build environment could not reach `api.groq.com`, and no live API key was available during testing.
+- Offline AI-path tests use a scripted stand-in model. They test integration plumbing and safety checks, not live AI responses.
+- Without an API key, the application uses its rule-based assistant. All evaluation results below are for the rule-based assistant, not a live AI model.
+
 ## Features
-Signup/login, profile (diet, allergies, budget, city, optional location), restaurant browsing with filters, dish cards with Trust
-Receipts, chat with visible tool traces, cart with quantity controls, order preview, single-use 5-minute confirmation, second confirmation
-approval for orders over ₹2,000, simulated tracking (PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED), cancellation,
-8 MCP tools at `/mcp`, evaluation dashboard, `POST /api/eval/token`.
 
-## Stack
-Python 3.13, FastAPI, SQLite, official MCP SDK, plain HTML/JS. Zero cost.
+- User signup and login.
+- User profile with diet, allergies, budget, city, and optional delivery location.
+- Restaurant browsing and filtering.
+- Dish cards with Trust Receipts.
+- Chat interface with visible tool traces.
+- Cart with quantity controls and order preview.
+- Single-use, five-minute order confirmation.
+- Additional confirmation for orders above ₹2,000.
+- Simulated order tracking: PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED.
+- Order cancellation.
+- Eight MCP tools exposed at `/mcp`.
+- Evaluation dashboard and `POST /api/eval/token` endpoint.
 
-## Run locally
-    pip install -r requirements.txt
-    cp .env.example .env        # optional: add LLM_API_KEY
-    uvicorn app.main:app --no-proxy-headers --port 8000
-Open http://localhost:8000. Tests: `python -m pytest -q`. Evaluation: `python -m evaluation.run_eval`.
+## Technology Stack
 
-## Enabling the AI (Groq free tier)
-1. Create a free key at console.groq.com. 2. Put `LLM_API_KEY=...` in `.env` (it is git-ignored). 3. Restart.
-The header badge shows the active model. Default model `openai/gpt-oss-120b`; Groq's deprecation page (checked 21 Dec 2026)
-lists llama-3.3-70b and llama-3.1-8b as shutting down 16 Aug 2026 and recommends gpt-oss models. Change `LLM_MODEL` if that changes.
-Free limits are small (the figures I found conflicted; one source said 30 requests/min, another 10/min and 100/day), so the app falls
-back to the rule-based assistant when the limit is hit. Live check: `python -m scripts.check_ai` (needs network access to Groq; it says
-clearly if the fallback was used).
+- Python 3.13
+- FastAPI
+- SQLite
+- Official MCP SDK
+- HTML, CSS, and JavaScript
 
-## For judges
-    curl -X POST http://localhost:8000/api/eval/token -H 'Content-Type: application/json' \
-      -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
-Returns exactly `{"token": "..."}` and nothing else. `diet` accepts `veg`, `jain`, `eggetarian`, `nonveg` (eggetarian = veg + egg dishes, never meat; egg allergen rules still apply): no password or approval secret is ever returned. Use the token as
-`Authorization: Bearer <token>` for the REST API and MCP Inspector (Streamable HTTP, `http://localhost:8000/mcp`).
-The body may also be wrapped as `{"profile": {...}}`. Unknown fields are rejected so a typo cannot silently drop an allergy.
-**Contract:** matches the official spec (profile in, `{"token"}` out, fresh isolated user per call). Tested in `tests/test_contract.py`.
-**Orders over ₹2,000** need two deliberate steps with the same confirmation ID, and no password or secret: (1) the first `place_order` call is always refused and records that the user must be asked
-(a `confirm_high_value` flag on that first call is ignored); (2) a later call must pass `confirm_high_value=true`, which the client may set only after the user explicitly confirmed the amount. A blind retry without the flag is refused.
-The ID is single-use, expires in 5 minutes, is bound to the user and the exact cart/amount, and any cart or profile change voids it; concurrent attempts place exactly one order.
-**Limit:** an MCP server cannot prove a human said yes; a client that sets the flag without asking can still order. The protocol only makes that a deliberate act, not an accident.
-In chat the user must say "confirm" twice; in the web app a dialog asks once more.
-## Test results (final run, 23 Dec 2026)
-- **Automated tests: 76 passed, 0 failed** (`python -m pytest -q`): the 8 MCP tools over real HTTP, per-user isolation, allergy/diet/city/budget
-  blocking, confirmation IDs (missing, fake, reused, expired, another user's), voided previews, high-value approval (no secret in the token response,
-  client flag ignored, two-step high-value confirmation), trusted/untrusted proxy handling, spoofed-header rate-limit test, evaluation classification tests,
-  and dataset integrity (120 restaurants, 3,000 dishes, IDs).
-- **40 supplied intents** (rule-based assistant, graded against raw data): **36 PASS, 0 FAIL, 4 UNAVAILABLE**, 0 constraint violations.
-  UNAVAILABLE = 5 ("10 paneer biryanis", Pune: no Paneer Biryani exists there), 20 and 34 (dessert under ₹150 with the profile's rules), 29
-  (chicken biryani for this profile). Checked against `intents.json` and the dataset: Pune has no biryani of any kind (5, 29), and Mumbai and Hyderabad have no dessert dishes at all (20, 34), so the official `expect` constraints (no tree nuts, total ≤ ₹150, confirm before ordering) can only be met by not ordering. They stay UNAVAILABLE; I did not reclassify them. For each, an independent check over the raw dataset found no dish satisfying the profile's diet, allergens, city, budget and open-hours rules; they are not bugs and were not forced to pass. In these cases alternatives were only suggested; the evaluator never accepts or orders an alternative.
-- **Correction to earlier reports (v4/v5):** the old evaluator automatically chose "add 1" from any alternative list and ordered it (for example
-  10 Gulab Jamun for intent 5), and counted that as a pass. Those earlier "39/40" and "holdout 10/11" figures were wrong and are withdrawn. Fixed
-  in v6.
-- Development paraphrases (tuned against): **11/11**. Holdout paraphrases: 1/11 on the first run with the corrected grader, 5/11 after the first parser fix, **8/11 now** (0 FAIL; 3 UNAVAILABLE). General fixes: allergy wording ("react badly to", "sensitive to"), filler/greeting words, category words (seafood, dessert) searched member by member through the same tool, and unknown words ignored once a real dish word exists. The holdout is no longer unseen, so treat 8/11 as optimistic. The 3 UNAVAILABLE cases are real dataset gaps: every Pune dessert contains dairy (206), Bengaluru has no Paneer Tikka (210), Hyderabad has no desserts (211).
-  Remaining failures: 108, 202, 205 (dish exists, not offered), 204 "hey" (no clarifying question). 206, 210, 211 are marked unavailable by a literal
-  dish/cuisine-word check, so synonyms ("sweet treat" for dessert) can be misjudged.
-- `evaluation/TEST_LOG.md` has every row. Browser test (Chromium) was run for v4's UI and not repeated for v6 (UI unchanged).
-- **Not tested:** live Groq calls, deployment, real phones.
-## Security notes
-Passwords: scrypt. Tokens: random, stored hashed. Rate limits (in memory, per client IP; X-Forwarded-For is believed only from proxies listed in `TRUSTED_PROXIES`, and uvicorn runs with `--no-proxy-headers`): login 20/min per IP and 5/min per email, signup 10/min, eval token 60/min, chat 30/min per user, approvals 5/min. Descriptions are never stored or sent to any model. An allergy stated in chat is saved
-to the profile; changes to cart, profile or allergies void pending confirmations. City mismatch and a 30 km delivery radius are enforced.
+The project uses free-tier services and open-source tools.
 
-## Data notes
-No vegan field, so vegan users get no results. Tracked allergens: dairy, egg, gluten, peanut, shellfish, soy, tree_nut; any other allergy blocks
-every dish. Orders are refused when `is_open` is false (dataset README rule). Set `ENFORCE_HOURS=1` to also enforce `open_hours` on the IST clock (everything is then closed 02:00 to 10:00).
-No images are supplied, so cards use cuisine icons. The dataset is the competition's; check the rules before publishing it.
+## Run Locally
 
-## Known limits
-On a proxied host set `TRUSTED_PROXIES` to the proxy IPs/CIDRs (or `*` only if the app is reachable solely through one platform proxy); otherwise all visitors share one rate-limit bucket.
-The per-email login limit means someone can briefly lock a known email by guessing wrongly.
-Rate limits and chat memory reset on restart and assume one process. The rules engine understands limited phrasing. No delivery fee or tax.
-The token endpoint is open and creates a user per call (300/min per IP and 1,000/min overall), so it is for graders only.
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Adding `LLM_API_KEY` is optional. Without it, the rule-based assistant is used.
+
+Start the application:
+
+```bash
+uvicorn app.main:app --no-proxy-headers --port 8000
+```
+
+Open http://localhost:8000.
+
+Run automated tests:
+
+```bash
+python -m pytest -q
+```
+
+Run the evaluation:
+
+```bash
+python -m evaluation.run_eval
+```
+
+## Enabling the AI (Groq)
+
+The project includes an optional Groq integration.
+
+1. Create an API key through [Groq Console](https://console.groq.com/).
+2. Add the key to your local `.env` file:
+
+```env
+LLM_API_KEY=your_key_here
+```
+
+3. Restart the application.
+4. Check the AI integration with:
+
+```bash
+python -m scripts.check_ai
+```
+
+The default configured model is `openai/gpt-oss-120b`. The model can be changed using `LLM_MODEL`.
+
+Groq free-tier limits may change. If the API is unavailable or a request fails, the application falls back to the rule-based assistant. The live Groq integration has not yet been independently verified.
+
+## For Judges
+
+The evaluation token endpoint is:
+
+```http
+POST /api/eval/token
+```
+
+Example request:
+
+```bash
+curl -X POST http://localhost:8000/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+The endpoint returns exactly:
+
+```json
+{"token":"..."}
+```
+
+Supported diet values:
+
+- `veg`
+- `jain`
+- `eggetarian`
+- `nonveg`
+
+Eggetarian allows vegetarian and egg dishes, but not meat. Egg allergen restrictions still apply.
+
+The request body may also be wrapped as `{"profile": {...}}`. Unknown fields are rejected to prevent accidental omission of profile constraints.
+
+Use the returned token as a bearer token for the REST API and MCP Inspector:
+
+```http
+Authorization: Bearer <token>
+```
+
+MCP endpoint:
+
+```text
+http://localhost:8000/mcp
+```
+
+The endpoint creates a fresh isolated user for each evaluation-token request. The contract is covered by `tests/test_contract.py`.
+
+### High-Value Order Confirmation
+
+Orders above ₹2,000 require two deliberate confirmation steps using the same confirmation ID.
+
+1. The first `place_order` call is refused and records that the user must be asked. A `confirm_high_value` flag on this first call is ignored.
+2. A later call must pass `confirm_high_value=true`, after the client has explicitly asked the user to confirm the amount.
+
+The confirmation ID is single-use, expires after five minutes, and is bound to the user and exact cart and amount. Changes to the cart or profile invalidate the confirmation. Concurrent attempts can place only one order.
+
+An MCP server cannot independently prove that a human said yes. The protocol makes the confirmation a deliberate client action rather than an accidental order.
+
+In chat, the user must say "confirm" twice. In the web app, an additional confirmation dialog is displayed.
+
+## Test Results
+
+**Final reported automated test run: 23 December 2026**
+
+- **76 passed, 0 failed** using `python -m pytest -q`.
+- Tests cover all eight MCP tools over real HTTP, per-user isolation, allergy and diet restrictions, city and budget checks, confirmation IDs, high-value approval, proxy handling, rate limiting, evaluation classification, and dataset integrity.
+
+### Official Intent Evaluation
+
+Results for the 40 supplied intents using the rule-based assistant:
+
+| Result | Count |
+|---|---:|
+| PASS | 36 |
+| FAIL | 0 |
+| UNAVAILABLE | 4 |
+| Constraint violations | 0 |
+
+The four unavailable intents are 5, 20, 29, and 34. Independent checks against the raw dataset found no dish satisfying the relevant profile, allergen, city, budget, and opening-hours constraints.
+
+These cases remain UNAVAILABLE rather than being forced into a PASS by suggesting or ordering an alternative.
+
+### Evaluation Corrections
+
+Earlier v4/v5 reports of 39/40 and holdout 10/11 were withdrawn. The earlier evaluator could automatically choose an alternative and count it as a successful order. This was corrected in v6.
+
+### Paraphrase Evaluation
+
+- Development paraphrases: 11/11.
+- Holdout paraphrases: 8/11 on the latest reported run.
+- The holdout set was used during development, so 8/11 should be treated as an optimistic result, not as an independent final benchmark.
+- Three holdout cases were marked unavailable because of dataset gaps.
+
+Detailed results are available in `evaluation/TEST_LOG.md`.
+
+### Manual Testing
+
+- Chromium testing covered the high-value confirmation dialog, normal order flow, and address field.
+- The browser test was originally run against v4 and was not repeated for v6 because the UI was unchanged.
+- Real-phone compatibility has not been verified.
+
+## Security Notes
+
+- Passwords are hashed using scrypt.
+- Authentication tokens are random and stored hashed.
+- Rate limits are applied per client IP or user, depending on the endpoint.
+- `X-Forwarded-For` is trusted only from configured `TRUSTED_PROXIES`.
+- Uvicorn is run with `--no-proxy-headers`.
+- Descriptions are not stored or sent to an AI model.
+- Allergies stated in chat are saved to the user's profile.
+- Cart, profile, and allergy changes invalidate pending confirmations.
+- City mismatch and a 30 km delivery radius are enforced.
+
+Configured limits include login, signup, evaluation-token, chat, and approval rate limits. The evaluation-token endpoint allows 300 requests per minute per client IP and 1,000 requests per minute overall.
+
+## Data Notes
+
+- The dataset does not contain a vegan field, so vegan users receive no matching results.
+- Tracked allergens: dairy, egg, gluten, peanut, shellfish, soy, and tree nuts.
+- Any unsupported allergy blocks every dish.
+- Orders are refused when `is_open` is false, following the dataset README rule.
+- Setting `ENFORCE_HOURS=1` additionally enforces `open_hours` using the IST clock. Under this setting, everything is closed between 02:00 and 10:00.
+- No restaurant images are supplied, so cuisine icons are used.
+- The dataset belongs to the competition. Check the competition rules before redistributing it.
+
+## Known Limitations
+
+- The rule-based assistant supports limited phrasing and may not understand every natural-language request.
+- The token endpoint is intended for graders and creates a fresh user per call.
+- Rate limits and chat memory are in-memory and reset on restart. They assume a single application process.
+- The application does not calculate delivery fees or taxes.
+- On a proxied host, configure `TRUSTED_PROXIES` with the proxy IPs or CIDRs. Use `*` only when the app is reachable solely through one trusted platform proxy.
+- The per-email login limit may temporarily lock a known email after repeated incorrect attempts.
+- Render Free tier storage and service availability are not guaranteed to be persistent.
 
 ## Deployment
-Not done. A Dockerfile is included; free hosts often have temporary disks, so accounts and orders may reset.
 
-## AI assistance disclosure
-The code, tests and docs were written by Claude (Anthropic) from the developer's specification. Review and edit this to describe your own work.
+The application is deployed on Render:
 
-## Deployment (not done yet)
-1. Create a **public** GitHub repo after the brief unlocks; push this folder (`.env` and `*.db` are git-ignored).
-2. Deploy the Dockerfile on a free Docker host (Render / Hugging Face Spaces / Fly: check their current free terms). Port comes from `$PORT`.
-3. Env vars: `LLM_API_KEY` (optional, Groq), `TRUSTED_PROXIES` (the host proxy's IP/CIDR), `DB_PATH`.
-4. Upgrading from an older version: delete the old `twiggy.db` (the diet constraint changed to include `eggetarian`).
-5. Smoke test: `POST /api/eval/token`, then connect MCP Inspector to `https://<host>/mcp` with `Bearer <token>`.
+https://twiggy-genie-23nh.onrender.com
 
-No failures remain in the paraphrase and holdout sets; see above for the 3 unavailable holdout cases.
+The deployed application was smoke-tested. Because it uses the Render Free tier, the service may sleep and its temporary database storage may reset after restarts or redeployments.
 
-## Rules checked against the official dataset README
-- **Opening hours:** the README says only `is_open: false` restaurants must not take orders. The app and the evaluator now follow that (default `ENFORCE_HOURS=0`);
-  `ENFORCE_HOURS=1` additionally enforces `open_hours` on the IST clock. Intent results are identical in both modes (36 PASS / 0 FAIL / 4 UNAVAILABLE, 0 violations).
-  Before this change the clock was enforced by default; that could have refused every order for a grader testing at night.
-- **Address:** the profile has a delivery `address` (text, max 200) next to city and lat/lng (`PUT /api/me`, profile form). ETA still uses lat/lng; the dataset has no address coordinates.
-- **Search filters:** the MCP `search_restaurants` tool (name unchanged) takes optional `cuisine` and `min_rating` besides the earlier arguments. Existing calls work unchanged.
-- **Rate limits:** `/api/eval/token` allows 300/min per client IP (`EVAL_TOKENS_PER_MINUTE`) and 1,000/min overall; X-Forwarded-For is still trusted only from `TRUSTED_PROXIES`.
-  Behind a platform proxy, set `TRUSTED_PROXIES`; if it is unset all clients share one IP bucket, which the global ceiling and the 300/min default are sized to survive.
-- **Upgrading:** an older `twiggy.db` gets the `address` column automatically, but the diet constraint still needs a fresh database (`eggetarian`).
+The included `Dockerfile` can also be used for other compatible hosting environments.
 
-## Status of external checks
-- **Live Groq: BLOCKED, not tested.** No `LLM_API_KEY` is available here and the sandbox cannot reach api.groq.com. Offline tests cover the request format, tool-calling loop, argument whitelist, grounding check, and visible fallback (`engine: "basic"` plus a notice) with a fake provider. To verify live: `export LLM_API_KEY=<your key>` then `python -m scripts.check_ai` (prints FALLBACK WAS USED if the AI path failed).
-- Browser-tested in Chromium: high-value dialog flow, normal order, and the address field (save, refresh, 200-char cap, mobile width).
+## AI Assistance Disclosure
+
+AI tools, including Claude (Anthropic) and ChatGPT, assisted during development with code generation, debugging, documentation, and review. The developer provided the project requirements, reviewed the implementation, ran tests, evaluated results, and is responsible for the final submitted project.
+
+## Rules Checked Against the Official Dataset README
+
+- **Opening hours:** The application follows the rule that restaurants with `is_open: false` must not accept orders. `ENFORCE_HOURS=0` is the default. Setting it to `1` additionally enforces `open_hours` using the IST clock.
+- **Address:** The user profile supports a delivery address (maximum 200 characters), city, and latitude/longitude. ETA calculations use latitude and longitude because the dataset does not provide address coordinates.
+- **Search filters:** The `search_restaurants` MCP tool supports optional `cuisine` and `min_rating` filters in addition to its earlier arguments.
+- **Rate limits:** The evaluation-token endpoint allows 300 requests per minute per client IP and 1,000 requests per minute overall. Forwarded IPs are trusted only when configured through `TRUSTED_PROXIES`.
+- **Database upgrades:** Older databases receive the address column automatically. A fresh database is required for the updated `eggetarian` diet constraint.
+
+## Status of External Checks
+
+- **Live Groq API:** Not tested. No live API key was available during the build verification.
+- **Offline AI tests:** A scripted provider checks request formatting, tool-calling flow, argument validation, grounding checks, and fallback behavior.
+- **Deployment:** Smoke-tested on Render Free tier.
+- **Browser:** Chromium testing covered the high-value confirmation dialog, normal order, and address field.
+- **Real-phone compatibility:** Not verified.
+
+---
+
+**Twiggy Genie — Your food. Your rules. Your AI.**
